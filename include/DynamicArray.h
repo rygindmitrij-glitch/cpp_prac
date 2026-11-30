@@ -15,7 +15,28 @@ public:
             os << arr.data_[i] << " ";
         }
         return os;
-    } 
+    }
+
+    bool operator==(const DynamicArray& other) const;
+
+    bool operator!=(const DynamicArray& other) const;
+
+    DynamicArray& operator+=(const DynamicArray& other);
+
+    DynamicArray& operator-=(const DynamicArray& other);
+
+    DynamicArray& operator+=(T value);
+
+    DynamicArray& operator-=(T value);
+
+    T* begin();
+    T* end();
+
+    const T* begin() const;
+    const T* end() const;
+
+    T& operator[](int i);
+    const T& operator[](int i) const;
 
     double distance(const DynamicArray& other) const;
 
