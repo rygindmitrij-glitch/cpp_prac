@@ -4,7 +4,12 @@
 #include <new>
 #include <typeinfo>
 #include <string>
+#include <utility>
 using namespace std;
+
+void showStorageIdentity(DynamicArray<int> received, const int* originalData) {
+    cout << (received.begin() == originalData) << "\n";
+}
 
 int main () {
     DynamicArray<int> arr(4);
@@ -106,5 +111,45 @@ int main () {
         cout << x << " ";
     }
     cout << "\n";
+
+    DynamicArray<int> source(2);
+    source.set(0, 10);
+    source.set(1, 20);
+
+    DynamicArray<int> moved(std::move(source));
+
+    cout << moved << "\n";
+    source.printsize();
+
+    DynamicArray<int> target(1);
+    target.set(0, 7);
+    DynamicArray<int> donor(2);
+    donor.set(0, 30);
+    donor.set(1, 40);
+
+    cout << target << "\n";
+    target = std::move(donor);
+    cout << target << "\n";
+    donor.printsize();
+
+    DynamicArray<int> sample(2);
+    sample.set(0, 11);
+    sample.set(1, 22);
+    const int* originalData = sample.begin();
+
+    cout << "Тот же адрес после копирования: ";
+    showStorageIdentity(sample, originalData);
+    cout << "Исходный массив после копирования: " << sample << "\n";
+
+    cout << "Тот же адрес после перемещения: ";
+    showStorageIdentity(std::move(sample), originalData);
+    cout << "Размер источника после перемещения: ";
+    sample.printsize();
+
+    DynamicArray<int> assigned(1);
+    assigned = moved;
+    cout << "После копирующего присваивания: " << assigned << "\n";
+    moved.set(0, 50);
+    cout << "Копия после изменения источника: " << assigned << "\n";
 
 }
