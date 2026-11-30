@@ -168,6 +168,52 @@ DynamicArray<T>:: DynamicArray(int size){
     }
 
     template <typename T>
+    DynamicArray<T>& DynamicArray<T>::operator=(const DynamicArray<T>& other) {
+        if (this == &other) {
+            return *this;
+        }
+
+        T* newData = new T[other.size_]{};
+        try {
+            for (int i = 0; i < other.size_; i++) {
+                newData[i] = other.data_[i];
+            }
+        } catch (...) {
+            delete[] newData;
+            throw;
+        }
+
+        delete[] data_;
+        data_ = newData;
+        size_ = other.size_;
+        return *this;
+    }
+
+    template <typename T>
+    DynamicArray<T>::DynamicArray(DynamicArray<T>&& other) noexcept {
+        data_ = other.data_;
+        size_ = other.size_;
+
+        other.data_ = nullptr;
+        other.size_ = 0;
+    }
+
+    template <typename T>
+    DynamicArray<T>& DynamicArray<T>::operator=(DynamicArray<T>&& other) noexcept {
+        if (this == &other) {
+            return *this;
+        }
+
+        delete[] data_;
+        data_ = other.data_;
+        size_ = other.size_;
+
+        other.data_ = nullptr;
+        other.size_ = 0;
+        return *this;
+    }
+
+    template <typename T>
     void DynamicArray<T>:: add(T value){
         if constexpr (is_integral_v<T>) {
             if (value > 100 || value < -100){

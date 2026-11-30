@@ -54,6 +54,12 @@ public:
 
     DynamicArray (const DynamicArray& other);
 
+    DynamicArray& operator=(const DynamicArray& other);
+
+    DynamicArray(DynamicArray&& other) noexcept;
+
+    DynamicArray& operator=(DynamicArray&& other) noexcept;
+
     void add(T value);
 
     void add(const DynamicArray& other);
