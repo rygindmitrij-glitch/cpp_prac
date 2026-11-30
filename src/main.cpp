@@ -10,7 +10,11 @@ int main () {
     DynamicArray<int> arr(4);
     arr.printValues();
     DynamicArray<int> copy(arr);
+    cout << (arr != copy) << "\n";
+    cout << (arr == copy) << "\n";
     arr.set (2,100);
+    cout << (arr != copy) << "\n";
+    cout << (arr == copy) << "\n";
     arr.printValues();
     DynamicArray<int> vtoroy(2);
     vtoroy.set (1,100);
@@ -67,5 +71,40 @@ int main () {
     } catch (const bad_typeid& error){
         cout << error.what() << "\n";
     }
+
+    copy += vtoroy;
+    cout << copy << "\n";
+
+    copy -= vtoroy;
+    cout << copy << "\n";
+
+    copy += 5;
+    cout << copy << "\n";
+
+    copy -= 5;
+    cout << copy << "\n";
+
+    for (auto& x : copy) {
+        x = 7;
+    }
+    cout << copy << "\n";
+
+    cout << arr[2] << "\n";
+
+    try {
+        arr[99];
+    } catch (const out_of_range& error){
+        cout << error.what() << "\n";
+    }
+
+    arr[0] = 45;
+    cout << arr[0] << "\n";
+
+    const DynamicArray<int>& view = copy;
+
+    for (const auto& x : view) {
+        cout << x << " ";
+    }
+    cout << "\n";
 
 }

@@ -32,6 +32,92 @@ DynamicArray<T>:: DynamicArray(int size){
     }
 
     template <typename T>
+    bool DynamicArray<T>::operator==(const DynamicArray& other) const{
+        if (size_ != other.size_) return false;
+        for (int i = 0; i < size_; i++)
+        {
+            if (data_[i] != other.data_[i])return false;
+            
+        }
+        return true;  
+    }
+
+    template <typename T>
+    bool DynamicArray<T>::operator!=(const DynamicArray& other) const{
+        return !(*this == other);
+    }
+
+    template <typename T>
+    DynamicArray<T>& DynamicArray<T>::operator+=(const DynamicArray<T>& other) {
+        add(other);
+        return *this;
+    }   
+
+    template <typename T>
+    DynamicArray<T>& DynamicArray<T>::operator-=(const DynamicArray<T>& other) {
+        sub(other);
+        return *this;
+    }
+
+    template <typename T>
+    DynamicArray<T>& DynamicArray<T>::operator+=(T value) {
+        for (int i = 0; i < size_; i++)
+        {
+            set(i, data_[i] + value);
+        }
+        
+        return *this;
+    }
+
+    template <typename T>
+    DynamicArray<T>& DynamicArray<T>::operator-=(T value) {
+        for (int i = 0; i < size_; i++)
+        {
+            set(i, data_[i] - value);
+        }
+        
+        return *this;
+    }
+
+    template <typename T>
+    T* DynamicArray<T>::begin(){
+        return data_;
+    }
+
+    template <typename T>
+    T* DynamicArray<T>::end(){
+        return (data_ + size_);
+    }
+
+    template <typename T>
+    const T* DynamicArray<T>::begin() const {
+        return data_;
+    }
+
+    template <typename T>
+    const T* DynamicArray<T>::end() const {
+        return data_ + size_;
+    }
+
+    template <typename T>
+    T& DynamicArray<T>::operator[](int i) {
+        if (i < 0 || i >= size_) {
+            throw out_of_range("такого индекса в массиве нет");
+        }
+        return data_[i];
+    }
+
+
+    template <typename T>
+    const T& DynamicArray<T>::operator[](int i) const {
+        if (i < 0 || i >= size_)
+            {
+                throw out_of_range("такого индекса в массиве нет");
+            }
+            return data_[i];
+    }
+
+    template <typename T>
     void DynamicArray<T>:: printsize (){
         cout << size_ << "\n";
     }
