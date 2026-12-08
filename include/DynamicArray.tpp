@@ -100,11 +100,11 @@ DynamicArray<T>:: DynamicArray(int size){
     }
 
     template <typename T>
-    T& DynamicArray<T>::operator[](int i) {
+    typename DynamicArray<T>::ElementProxy DynamicArray<T>::operator[](int i) {
         if (i < 0 || i >= size_) {
             throw out_of_range("такого индекса в массиве нет");
         }
-        return data_[i];
+        return ElementProxy(*this, i);
     }
 
 

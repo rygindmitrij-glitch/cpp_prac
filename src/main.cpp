@@ -105,6 +105,16 @@ int main () {
     arr[0] = 45;
     cout << arr[0] << "\n";
 
+    try {
+        arr[0] = 101;
+    } catch (const invalid_argument& error) {
+        cout << error.what() << "\n";
+    }
+    cout << arr[0] << "\n";
+
+    arr[1] = arr[0];
+    cout << arr[1] << "\n";
+
     const DynamicArray<int>& view = copy;
 
     for (const auto& x : view) {
